@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // CYBORG CORE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff00ea;
+            --dark-bg: #050505;
+            --panel-bg: rgba(15, 15, 20, 0.9);
+            --text-main: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: linear-gradient(180deg, rgba(5,5,5,0.9) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px rgba(255, 0, 234, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            color: white;
+            text-shadow: 0.05em 0 0 var(--neon-cyan), -0.05em -0.025em 0 var(--neon-pink);
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 var(--neon-cyan), -0.05em -0.025em 0 var(--neon-pink); }
+            15% { text-shadow: -0.05em -0.025em 0 var(--neon-cyan), 0.025em 0.025em 0 var(--neon-pink); }
+            49% { text-shadow: -0.05em -0.025em 0 var(--neon-cyan), 0.025em 0.025em 0 var(--neon-pink); }
+            50% { text-shadow: 0.025em 0.05em 0 var(--neon-cyan), 0.05em 0 0 var(--neon-pink); }
+            99% { text-shadow: 0.025em 0.05em 0 var(--neon-cyan), 0.05em 0 0 var(--neon-pink); }
+            100% { text-shadow: -0.025em 0 0 var(--neon-cyan), -0.025em -0.05em 0 var(--neon-pink); }
+        }
+
+        .subtitle {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+        }
+
+        #typing-text::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .cta-btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            font-family: inherit;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2), 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .cta-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-cyan);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 243, 255, 0.5);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glitch { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NEXUS_SYS</div>
+        <div class="nav-links">
+            <a href="#core">SYS.CORE</a>
+            <a href="#upgrades">UPGRADES</a>
+            <a href="#neural">NEURAL_LINK</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="glitch" data-text="HUMANITY 2.0">HUMANITY 2.0</h1>
+        <p class="subtitle" id="typing-text"></p>
+        <button class="cta-btn">Initialize Sequence</button>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>BIOMETRIC ENHANCEMENT</h3>
+            <p>Upgrade your physical vessel with state-of-the-art synthetic musculature and optical targeting systems. Durability increased by 400%.</p>
+        </div>
+        <div class="card">
+            <h3>NEURAL UPLINK</h3>
+            <p>Connect your consciousness directly to the global mainframe. Process data at exaflop speeds and download skills instantly.</p>
+        </div>
+        <div class="card">
+            <h3>POWER METRICS</h3>
+            <p>Integrated micro-fusion cells provide continuous energy for all onboard systems. Never require standard sleep cycles again.</p>
+        </div>
+    </section>
+
+    <script>
+        // Futuristic typing effect for the subtitle
+        const text = "Merging biological consciousness with synthetic efficiency. Welcome to the next stage of evolution.";
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typingElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50); // Adjust speed here
+            }
+        }
+
+        // Start typing effect after a short delay
+        setTimeout(typeWriter, 1000);
+
+        // Add scanline effect overlay via JS
+        const scanlines = document.createElement('div');
+        scanlines.style.position = 'fixed';
+        scanlines.style.top = '0';
+        scanlines.style.left = '0';
+        scanlines.style.width = '100vw';
+        scanlines.style.height = '100vh';
+        scanlines.style.background = 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))';
+        scanlines.style.backgroundSize = '100% 2px, 3px 100%';
+        scanlines.style.pointerEvents = 'none';
+        scanlines.style.zIndex = '9999';
+        document.body.appendChild(scanlines);
+    </script>
+</body>
+</html>
